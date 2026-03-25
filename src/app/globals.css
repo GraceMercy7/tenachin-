@@ -1,0 +1,56 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+  text-rendering: geometricPrecision;
+}
+
+body {
+  @apply min-h-screen bg-gradient-to-b from-white via-sky-50/30 to-white text-slate-900 antialiased;
+}
+
+::selection {
+  @apply bg-sky-100 text-slate-900;
+}
+
+@layer base {
+  :focus-visible {
+    @apply outline-none ring-2 ring-sky-500 ring-offset-2 ring-offset-white;
+  }
+}
+
+@layer components {
+  .container-app {
+    @apply mx-auto w-full max-w-6xl px-4 md:px-6;
+  }
+
+  .section-pad {
+    @apply py-16 md:py-20 lg:py-24;
+  }
+
+  .section-pad-hero {
+    @apply py-20 md:py-28 lg:py-32;
+  }
+
+  .surface {
+    @apply rounded-3xl border border-slate-200/70 bg-white/75 shadow-sm shadow-slate-900/5 ring-1 ring-slate-900/5 backdrop-blur transition-colors transition-shadow;
+  }
+
+  .surface-md {
+    @apply rounded-2xl border border-slate-200/70 bg-white/75 p-6 shadow-sm shadow-slate-900/5 ring-1 ring-slate-900/5 backdrop-blur transition-colors transition-shadow;
+  }
+
+  .pill {
+    @apply inline-flex items-center rounded-full border border-sky-200/70 bg-sky-50/70 px-4 py-2 text-xs font-semibold text-sky-800 shadow-sm shadow-slate-900/5 backdrop-blur;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-full bg-gradient-to-r from-sky-600 to-blue-700 px-6 py-3 text-sm font-semibold text-white shadow-sm shadow-sky-500/20 ring-1 ring-sky-500/20 transition hover:from-sky-700 hover:to-blue-800 hover:shadow-md hover:shadow-sky-500/25;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center rounded-full border border-slate-200/80 bg-white/70 px-6 py-3 text-sm font-semibold text-slate-950 shadow-sm shadow-slate-900/5 backdrop-blur transition hover:bg-white hover:border-slate-300 hover:shadow-md hover:shadow-slate-900/10;
+  }
+}
